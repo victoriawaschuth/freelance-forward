@@ -499,7 +499,7 @@ a {
 }
 
 #markt .stat strong {
-    color: #596743;
+    color: #fdc404;
     font-size: clamp(60px, 6vw, 105px);
     font-weight: 800;
     letter-spacing: -0.07em;
@@ -508,15 +508,14 @@ a {
 
 #markt .stat .percent {
     display: inline;
+    color: #596743;
     font-size: 0.55em;
     font-weight: 800;
     margin-left: 4px;
 }
 
 #markt .stat sup {
-    font-size: 0.22em;
-    vertical-align: super;
-    margin-left: 3px;
+    display: none;
 }
 
 #markt .stat > span {
@@ -524,8 +523,16 @@ a {
 }
 
 #markt .source-note {
-    font-size: 12px !important;
+    font-size: 13px !important;
     line-height: 1.5;
+}
+
+#markt .footnote-star {
+    color: #fdc404;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    margin-right: 4px;
 }
 
 #markt .editorial-statement {
