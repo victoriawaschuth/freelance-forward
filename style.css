@@ -701,3 +701,52 @@ a {
     font-size: 1.25em;
     font-weight: 800;
 }
+
+/* MARKET — TEXT REVEAL ANIMATION */
+
+.reveal-ready .quote-line {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: none;
+    animation: none;
+}
+
+.reveal-ready.is-visible .quote-line {
+    animation: quoteReveal 1s
+        cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-ready.is-visible .quote-line:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.reveal-ready.is-visible .quote-line:nth-child(2) {
+    animation-delay: 0.35s;
+}
+
+.reveal-ready.is-visible .quote-line:nth-child(3) {
+    animation-delay: 0.7s;
+}
+
+@keyframes quoteReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reveal-ready .quote-line,
+    .reveal-ready.is-visible .quote-line {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+}
