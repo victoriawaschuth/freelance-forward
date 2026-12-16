@@ -675,7 +675,7 @@ a {
 /* MARKET — QUOTE TYPOGRAPHY */
 
 .market-quote {
-    bottom: 13%;
+    bottom: 16%;
     left: 8%;
     right: 5%;
     font-size: clamp(30px, 3.5vw, 63px);
@@ -695,4 +695,9 @@ a {
         bottom: 10%;
         font-size: clamp(24px, 6vw, 44px);
     }
+}
+
+.market-quote em {
+    font-size: 1.25em;
+    font-weight: 800;
 }
