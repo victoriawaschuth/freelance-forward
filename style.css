@@ -485,3 +485,60 @@ a {
     }
 
 }
+
+/* MARKET — TYPOGRAPHIC REFINEMENT */
+
+#markt .editorial-copy p strong {
+    font-weight: 800;
+}
+
+#markt .statistics {
+    gap: 35px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+#markt .stat strong {
+    color: #596743;
+    font-size: clamp(60px, 6vw, 105px);
+    font-weight: 800;
+    letter-spacing: -0.07em;
+    white-space: nowrap;
+}
+
+#markt .stat .percent {
+    display: inline;
+    font-size: 0.55em;
+    font-weight: 800;
+    margin-left: 4px;
+}
+
+#markt .stat sup {
+    font-size: 0.22em;
+    vertical-align: super;
+    margin-left: 3px;
+}
+
+#markt .stat > span {
+    font-weight: 600;
+}
+
+#markt .source-note {
+    font-size: 12px !important;
+    line-height: 1.5;
+}
+
+#markt .editorial-statement {
+    margin-top: 28px;
+    margin-bottom: 0;
+    font-size: clamp(21px, 1.8vw, 30px);
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+@media (max-width: 768px) {
+    #markt .statistics {
+        gap: 20px;
+    }
+}
