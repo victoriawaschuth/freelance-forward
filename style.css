@@ -671,3 +671,28 @@ a {
     }
 
 }
+
+/* MARKET — QUOTE TYPOGRAPHY */
+
+.market-quote {
+    bottom: 13%;
+    left: 8%;
+    right: 5%;
+    font-size: clamp(30px, 3.5vw, 63px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+}
+
+.quote-line:nth-child(2) {
+    font-size: 0.78em;
+    font-weight: 400;
+    margin: 8px 0;
+}
+
+@media (max-width: 768px) {
+    .market-quote {
+        bottom: 10%;
+        font-size: clamp(24px, 6vw, 44px);
+    }
+}
