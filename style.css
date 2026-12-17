@@ -1244,3 +1244,246 @@ a {
     }
 
 }
+
+/* INTERACTIVE PRODUCTION WORKFLOW */
+
+#ki .workflow-section {
+    padding: 0 5% clamp(60px, 7vw, 130px);
+}
+
+#ki .workflow-heading {
+    margin-bottom: 35px;
+}
+
+#ki .workflow-heading h3 {
+    font-size: clamp(28px, 3vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    margin: 0 0 15px;
+}
+
+#ki .workflow-heading p {
+    font-size: clamp(18px, 1.5vw, 28px);
+    margin: 0;
+}
+
+#ki .workflow-panel {
+    background: #303234;
+    color: #ffffff;
+    border-radius: 24px;
+    padding: clamp(20px, 4vw, 65px);
+}
+
+/* SLIDER */
+
+#ki .workflow-controls {
+    max-width: 760px;
+    margin: 0 auto 55px;
+}
+
+#ki .workflow-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+#ki .workflow-labels button {
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 0;
+    transition: color 0.3s;
+}
+
+#ki .workflow-labels button.active {
+    color: #d3ef42;
+}
+
+#ki #workflow-slider {
+    display: block;
+    width: 100%;
+    height: 7px;
+    accent-color: #d3ef42;
+    cursor: pointer;
+}
+
+/* NETWORK */
+
+#ki .workflow-map {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 45px;
+    max-width: 1100px;
+    margin: 0 auto;
+    isolation: isolate;
+}
+
+#ki .workflow-connections {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: visible;
+}
+
+#ki .workflow-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 3vw, 45px);
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+#ki .workflow-node {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 65px;
+    box-sizing: border-box;
+    padding: 16px;
+    border: 1px solid #747779;
+    border-radius: 10px;
+    background: #303234;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: clamp(14px, 1.2vw, 22px);
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition:
+        background 0.3s,
+        color 0.3s,
+        border-color 0.3s;
+}
+
+#ki .workflow-node[hidden] {
+    display: none;
+}
+
+#ki .workflow-client {
+    width: min(100%, 300px);
+    background: #ffffff;
+    color: #303234;
+    border-color: #ffffff;
+}
+
+#ki .workflow-client small {
+    font-size: 0.7em;
+    font-weight: 400;
+    margin-top: 6px;
+}
+
+#ki .workflow-role {
+    cursor: pointer;
+}
+
+#ki .workflow-role:hover,
+#ki .workflow-role.selected {
+    background: #d3ef42;
+    border-color: #d3ef42;
+    color: #303234;
+}
+
+#ki .workflow-ai {
+    min-width: 180px;
+    background: #ff7657;
+    border-color: #ff7657;
+    color: #303234;
+    font-weight: 800;
+}
+
+#ki .workflow-task.expanded {
+    color: #d3ef42;
+    border-color: #d3ef42;
+}
+
+#ki .workflow-result {
+    min-width: 220px;
+    background: #d3ef42;
+    border-color: #d3ef42;
+    color: #303234;
+    font-weight: 800;
+}
+
+/* DESCRIPTION */
+
+#ki .workflow-description {
+    max-width: 850px;
+    margin: 40px auto 0;
+    text-align: center;
+    font-size: clamp(16px, 1.2vw, 22px);
+    line-height: 1.6;
+}
+
+#ki .workflow-detail {
+    max-width: 850px;
+    margin: 30px auto 0;
+    padding-top: 25px;
+    border-top: 1px solid #747779;
+    color: #d3ef42;
+    font-size: clamp(16px, 1.2vw, 22px);
+    line-height: 1.6;
+}
+
+#ki .workflow-panel button:focus-visible,
+#ki #workflow-slider:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 5px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    #ki .workflow-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    #ki .workflow-panel {
+        padding: 25px 12px;
+        border-radius: 16px;
+    }
+
+    #ki .workflow-map {
+        gap: 35px;
+    }
+
+    #ki .workflow-row {
+        gap: 7px;
+    }
+
+    #ki .workflow-node {
+        padding: 12px 5px;
+        font-size: 12px;
+        min-height: 60px;
+    }
+
+    #ki .workflow-labels button {
+        font-size: 13px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #ki .workflow-node,
+    #ki .workflow-labels button {
+        transition: none;
+    }
+
+}
