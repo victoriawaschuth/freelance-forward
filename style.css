@@ -750,3 +750,226 @@ a {
         animation: none;
     }
 }
+
+/* ========================================
+   COMPENSATION — EDITORIAL CARDS
+======================================== */
+
+#verguetung .compensation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.5vw, 40px);
+    align-items: stretch;
+}
+
+#verguetung .compensation-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    aspect-ratio: 3 / 4;
+    border-radius: 24px;
+    background: #303236;
+    color: #ffffff;
+
+    overflow: hidden;
+    isolation: isolate;
+    container-type: inline-size;
+}
+
+
+/* CARD IMAGES */
+
+#verguetung .compensation-image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: -2;
+}
+
+
+/* SUBTLE GRADIENT FOR TEXT LEGIBILITY */
+
+#verguetung .compensation-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(20, 20, 22, 0.85) 0%,
+        rgba(20, 20, 22, 0.45) 18%,
+        transparent 35%
+    );
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* CARD HEADINGS */
+
+#verguetung .compensation-item h3 {
+    position: relative;
+
+    margin: 0;
+    padding: 8% 7% 0;
+
+    font-family: var(--font-heading);
+    font-size: clamp(21px, 6.5cqw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+
+    color: #ffffff;
+    z-index: 2;
+}
+
+
+/* CARD DESCRIPTIONS */
+
+#verguetung .compensation-copy {
+    position: relative;
+
+    padding: 0 7% 8%;
+
+    font-size: clamp(14px, 3.6cqw, 20px);
+    line-height: 1.5;
+
+    color: #ffffff;
+    z-index: 2;
+}
+
+#verguetung .compensation-copy p {
+    margin: 0 0 0.6em;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+}
+
+#verguetung .compensation-copy p:last-child {
+    margin-bottom: 0;
+}
+
+#verguetung .compensation-copy strong {
+    font-weight: 800;
+}
+
+
+/* ========================================
+   CALENDAR — 2027
+======================================== */
+
+#verguetung .calendar-visual {
+    position: absolute;
+    top: 26%;
+    left: 18%;
+    width: 64%;
+}
+
+#verguetung .calendar-year {
+    color: #ff7250;
+
+    font-family: var(--font-heading);
+    font-size: 19cqw;
+    font-weight: 800;
+
+    line-height: 1;
+    letter-spacing: -0.055em;
+
+    margin-bottom: 7%;
+}
+
+#verguetung .calendar-months {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5%;
+}
+
+#verguetung .calendar-months span {
+    display: block;
+    aspect-ratio: 1 / 1;
+    background: #d6ef45;
+}
+
+
+/* ========================================
+   TYPOGRAPHIC WORD WAVE
+======================================== */
+
+#verguetung .word-wave {
+    margin-top: 65px;
+
+    color: #303236;
+
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 2.7vw, 48px);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.035em;
+}
+
+#verguetung .word-wave span {
+    display: inline-block;
+    transform-origin: center bottom;
+}
+
+#verguetung .word-wave.is-visible span {
+    animation: compensation-word-pulse 0.5s ease-in-out both;
+    animation-delay: calc(var(--i) * 0.14s);
+}
+
+@keyframes compensation-word-pulse {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.07);
+    }
+
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    #verguetung .compensation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    #verguetung .compensation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #verguetung .compensation-item {
+        border-radius: 20px;
+    }
+
+    #verguetung .word-wave {
+        margin-top: 40px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #verguetung .word-wave.is-visible span {
+        animation: none;
+    }
+
+}
