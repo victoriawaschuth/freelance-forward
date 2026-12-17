@@ -29,3 +29,36 @@ if (quote && 'IntersectionObserver' in window) {
 
     observer.observe(quote);
 }
+
+/* COMPENSATION — WORD WAVE */
+
+const compensationWave = document.querySelector(
+    '#verguetung .word-wave'
+);
+
+if (compensationWave && 'IntersectionObserver' in window) {
+
+    const compensationObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('is-visible');
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.6
+        }
+    );
+
+    compensationObserver.observe(compensationWave);
+
+}
