@@ -973,3 +973,17 @@ a {
     }
 
 }
+
+/* TYPOGRAPHIC STATEMENT — REFINEMENT */
+
+#verguetung .word-wave {
+    font-weight: 400;
+    color: #303236;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+#verguetung .word-wave .wave-accent {
+    font-size: 1.2em;
+    font-weight: 800;
+}
