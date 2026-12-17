@@ -1152,3 +1152,18 @@ a {
     }
 
 }
+
+/* WORD WAVE — HOVER INTERACTION */
+
+#verguetung .word-wave.is-visible span {
+    animation: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    #verguetung .word-wave:hover span {
+        animation: compensation-word-pulse 0.9s ease-in-out both;
+        animation-delay: calc(var(--i) * 0.19s);
+    }
+
+}
