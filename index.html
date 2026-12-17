@@ -325,7 +325,155 @@
 
     </div>
 
-    <!-- INTERAKTIVE PRODUKTIONSGRAFIK -->
+<!-- INTERAKTIVE PRODUKTIONSGRAFIK -->
+
+<div class="workflow-section">
+
+    <div class="workflow-heading">
+
+        <h3>Eine Kampagne. Neue Produktionswege.</h3>
+
+        <p>Wie KI die Zusammenarbeit verändert.</p>
+
+    </div>
+
+    <div class="workflow-panel">
+
+        <div class="workflow-controls">
+
+            <div class="workflow-labels">
+
+                <button type="button" data-stage="0">
+                    Klassisch
+                </button>
+
+                <button type="button" data-stage="1">
+                    Hybrid
+                </button>
+
+                <button type="button" data-stage="2">
+                    KI-gestützt
+                </button>
+
+            </div>
+
+            <input
+                type="range"
+                id="workflow-slider"
+                min="0"
+                max="2"
+                step="1"
+                value="0"
+                aria-label="Produktionsmodell auswählen">
+
+        </div>
+
+        <div class="workflow-map">
+
+            <svg class="workflow-connections"
+                 aria-hidden="true"></svg>
+
+            <div class="workflow-node workflow-client"
+                 data-node="client">
+
+                <strong>Auftraggeber</strong>
+                <small>Modeboutique</small>
+
+            </div>
+
+            <div class="workflow-node"
+                 data-node="direction">
+
+                Art Direction
+
+            </div>
+
+            <div class="workflow-row">
+
+                <button class="workflow-node workflow-role"
+                        type="button"
+                        data-node="photo">
+
+                    Fotograf
+
+                </button>
+
+                <button class="workflow-node workflow-role"
+                        type="button"
+                        data-node="design">
+
+                    Designer
+
+                </button>
+
+                <button class="workflow-node workflow-role"
+                        type="button"
+                        data-node="video">
+
+                    Videograf
+
+                </button>
+
+            </div>
+
+            <div class="workflow-node workflow-ai"
+                 data-node="ai"
+                 hidden>
+
+                KI-Tools
+
+            </div>
+
+            <div class="workflow-row">
+
+                <div class="workflow-node workflow-task"
+                     data-node="task-photo">
+
+                    Fotoshooting
+
+                </div>
+
+                <div class="workflow-node workflow-task"
+                     data-node="task-design">
+
+                    Layout &amp; Grafik
+
+                </div>
+
+                <div class="workflow-node workflow-task"
+                     data-node="task-video">
+
+                    Filmdreh &amp; Schnitt
+
+                </div>
+
+            </div>
+
+            <div class="workflow-node workflow-result"
+                 data-node="result">
+
+                Kampagne
+
+            </div>
+
+        </div>
+
+        <p class="workflow-description"
+           aria-live="polite">
+            Fotografen, Designer und Videografen übernehmen
+            unterschiedliche Produktionsaufgaben.
+        </p>
+
+        <div class="workflow-detail" aria-live="polite">
+
+            Wähle einen Beruf aus, um seine Aufgaben
+            und Möglichkeiten zu entdecken.
+
+        </div>
+
+    </div>
+
+</div>
 
 </section>
 
