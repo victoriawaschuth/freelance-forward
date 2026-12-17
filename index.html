@@ -32,10 +32,6 @@
 
             <div class="hero-bottom">
                 <p class="hero-subtitle">Die Arbeitswelt im Wandel.</p>
-
-                <button class="pdf-button" disabled>
-                    PDF herunterladen ↗
-                </button>
             </div>
 
             <a href="#moeglichkeiten"
@@ -54,8 +50,6 @@
             </p>
 
         </section>
-        <!-- 03 — DER MARKT IM WANDEL -->
-
 <!-- 03 — DER MARKT IM WANDEL -->
 
 <section id="markt" class="editorial-section">
@@ -281,324 +275,68 @@
 
 <!-- 05 — ARBEITEN MIT KI -->
 
-<section id="ki" class="ai-section">
+<section id="ki" class="editorial-section" aria-labelledby="ki-heading">
 
-    <picture class="ai-visual">
+    <div class="editorial-copy">
+        <h2 id="ki-heading">Arbeiten mit KI</h2>
 
-        <source
-            media="(max-width: 768px)"
-            srcset="assets/images/mensch_ai_mensch_02.jpg">
+        <p class="section-intro">Kompetenzen im Wandel</p>
 
-        <img
-            src="assets/images/mensch_ai_mensch.jpg"
-            alt="Zwei unterschiedliche Arbeitswelten, verbunden durch künstliche Intelligenz"
-            loading="lazy">
-
-    </picture>
-
-    <div class="ai-content">
-
-        <h2>Arbeiten mit KI</h2>
-
-        <p class="section-intro">
-            Berufsbilder verändern sich.<br>
-            Kompetenzen lassen sich neu kombinieren.
+        <p>
+            <strong>Neue Technologien.<br>
+            Neue Möglichkeiten.</strong>
         </p>
 
-        <div class="ai-editorial-text">
-
-            <p>
-                Unternehmen können auf erfahrene Freelancer 
-                zurückgreifen, die neue Technologien bereits 
-                in ihre Arbeitsprozesse integriert haben.
-            </p>
-
-            <p>
-                Für Freelancer lohnt es sich, gezielt KI-Tools 
-                zu erlernen, die das eigene Fachgebiet ergänzen 
-                und das <strong>Leistungsspektrum erweitern.</strong>
-                So entstehen neue Produktionswege, Spezialisierungen 
-                und Formen der Zusammenarbeit.
-            </p>
-
-        </div>
-
-    </div>
-
-<!-- INTERAKTIVE PRODUKTIONSGRAFIK -->
-
-<div class="workflow-section">
-
-    <div class="workflow-heading">
-
-        <h3>Eine Kampagne. Neue Produktionswege.</h3>
-
-        <p>Wie KI die Zusammenarbeit verändert.</p>
-
-    </div>
-
-    <div class="workflow-panel">
-
-        <div class="workflow-controls">
-
-            <div class="workflow-labels">
-
-                <button type="button" data-stage="0">
-                    Klassisch
-                </button>
-
-                <button type="button" data-stage="1">
-                    Hybrid
-                </button>
-
-                <button type="button" data-stage="2">
-                    KI-gestützt
-                </button>
-
-            </div>
-
-            <input
-                type="range"
-                id="workflow-slider"
-                min="0"
-                max="2"
-                step="1"
-                value="0"
-                aria-label="Produktionsmodell auswählen">
-
-        </div>
-
-        <div class="workflow-map">
-
-            <svg class="workflow-connections"
-                 aria-hidden="true"></svg>
-
-            <div class="workflow-node workflow-client"
-                 data-node="client">
-
-                <strong>Auftraggeber</strong>
-                <small>Modeboutique</small>
-
-            </div>
-
-            <div class="workflow-node"
-                 data-node="direction">
-
-                Art Direction
-
-            </div>
-
-            <div class="workflow-row">
-
-                <button class="workflow-node workflow-role"
-                        type="button"
-                        data-node="photo">
-
-                    Fotograf
-
-                </button>
-
-                <button class="workflow-node workflow-role"
-                        type="button"
-                        data-node="design">
-
-                    Designer
-
-                </button>
-
-                <button class="workflow-node workflow-role"
-                        type="button"
-                        data-node="video">
-
-                    Videograf
-
-                </button>
-
-            </div>
-
-            <div class="workflow-node workflow-ai"
-                 data-node="ai"
-                 hidden>
-
-                KI-Tools
-
-            </div>
-
-            <div class="workflow-row">
-
-                <div class="workflow-node workflow-task"
-                     data-node="task-photo">
-
-                    Fotoshooting
-
-                </div>
-
-                <div class="workflow-node workflow-task"
-                     data-node="task-design">
-
-                    Layout &amp; Grafik
-
-                </div>
-
-                <div class="workflow-node workflow-task"
-                     data-node="task-video">
-
-                    Filmdreh &amp; Schnitt
-
-                </div>
-
-            </div>
-
-            <div class="workflow-node workflow-result"
-                 data-node="result">
-
-                Kampagne
-
-            </div>
-
-        </div>
-
-        <p class="workflow-description"
-           aria-live="polite">
-            Fotografen, Designer und Videografen übernehmen
-            unterschiedliche Produktionsaufgaben.
+        <p>
+            KI erweitert die kreativen und technischen
+            Möglichkeiten von Freelancern.
         </p>
 
-        <div class="workflow-detail" aria-live="polite">
-
-            Wähle einen Beruf aus, um seine Aufgaben
-            und Möglichkeiten zu entdecken.
-
-        </div>
-
+        <p>
+            Durch gezielte Weiterbildung
+            entstehen neue Leistungsbereiche.
+        </p>
     </div>
 
-</div>
+    <figure class="creator-visual">
+        <img src="assets/images/freelancer.jpg"
+             alt="Kreativer Mediengestalter mit einer virtuellen 3D-Figur, Kamera und digitalen Gestaltungswerkzeugen"
+             width="1086" height="1448" loading="lazy">
+    </figure>
 
 </section>
 
 
-<!-- 06 — SKILLS FÜR MORGEN -->
+<!-- 06 — FREIHEIT GESTALTEN -->
 
-<section id="skills" class="editorial-section">
+<section id="freiheit" class="freedom-section" aria-labelledby="freiheit-heading">
 
-    <div class="visual-placeholder visual-yellow"></div>
-
-    <div class="editorial-copy">
-
-        <h2>Skills für morgen</h2>
-
-        <p class="section-intro">
-            Erfahrung trifft auf Neugier.
-        </p>
-
-        <p>
-            Neue Technologien verändern bestehende Berufsfelder
-            und schaffen Raum für neue Spezialisierungen.
-        </p>
-
-        <p>
-            Neben Fachkompetenz gewinnen die Fähigkeit,
-            unterschiedliche Disziplinen zu verbinden,
-            digitale Werkzeuge sinnvoll einzusetzen und
-            komplexe Aufgaben verständlich zu lösen,
-            an Bedeutung.
-        </p>
-
-        <p>
-            Kreativität, Kommunikation, Eigenverantwortung
-            und technisches Verständnis ergänzen einander.
-        </p>
-
+    <div class="freedom-stat">
+        <strong>71<span>%</span></strong>
+        <p>erledigen ihre Projektarbeit im Homeoffice.</p>
+        <p class="source-note">Quelle: Freelancer-Kompass 2026, freelancermap.</p>
     </div>
 
-</section>
-
-
-<!-- 07 — FREIHEIT GESTALTEN -->
-
-<section id="freiheit" class="editorial-section warm-section">
-
-    <div class="editorial-copy">
-
-        <h2>Freiheit gestalten</h2>
-
-        <p class="section-intro">
-            Arbeiten, wo das Leben stattfindet.
-        </p>
-
-        <p>
-            Der eigene Arbeitsplatz muss heute nicht
-            zwangsläufig an einen bestimmten Ort gebunden sein.
-        </p>
-
+    <div class="freedom-copy">
+        <h2 id="freiheit-heading">Freiheit gestalten</h2>
+        <p class="section-intro">Arbeiten, wo das Leben stattfindet.</p>
         <p>
             Remote-Arbeit ermöglicht es vielen Freelancern,
             Projekte unabhängig vom Standort zu realisieren
             und ihren Arbeitsalltag individueller zu gestalten.
+            Gleichzeitig entstehen neue Anforderungen an
+            Organisation, Kommunikation und Verlässlichkeit.
         </p>
-
-        <p>
-            Gleichzeitig entstehen neue Anforderungen
-            an Organisation, Kommunikation und Verlässlichkeit.
-            Freiheit und Verantwortung gehören zusammen.
-        </p>
-
-        <div class="statistics">
-
-            <div class="stat">
-                <strong>71 %</strong>
-                <span>erledigen ihre Projektarbeit im Homeoffice.</span>
-            </div>
-
-        </div>
-
-        <p class="source-note">
-            Quelle: Freelancer-Kompass 2026, freelancermap.
-        </p>
-
-    </div>
-
-    <div class="visual-placeholder visual-orange"></div>
-
-</section>
-
-
-<!-- 08 — REPORT -->
-
-<section id="report" class="editorial-section report-section">
-
-    <div class="visual-placeholder visual-report"></div>
-
-    <div class="editorial-copy">
-
-        <h2>Freelance Forward Report</h2>
-
-        <p class="section-intro">
-            Die Arbeitswelt im Wandel – auf einen Blick.
-        </p>
-
-        <p>
-            Die zentralen Themen dieses Editorial-Projekts
-            in einer kompakten Übersicht: Arbeitsmodelle,
-            Vergütung, technologische Entwicklungen und
-            neue berufliche Perspektiven.
-        </p>
-
-        <button class="pdf-button" disabled>
-            PDF herunterladen ↗
-        </button>
-
     </div>
 
 </section>
 
 
-<!-- 09 — ÜBER DIE STUDIE -->
+<!-- 07 — QUELLEN UND PROJEKT -->
 
 <section id="studie" class="study-section">
 
-    <h2>Über die Studie</h2>
+    <h2>Über das Projekt</h2>
 
     <p>
         Freelance Forward ist ein unabhängiges

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
 /* DESIGN SYSTEM */
 
@@ -119,7 +119,7 @@ a {
     z-index: 1;
 }
 
-/* SUBTITLE AND PDF */
+/* HERO SUBTITLE */
 
 .hero-bottom {
     position: absolute;
@@ -137,23 +137,6 @@ a {
     font-size: clamp(18px, 2vw, 30px);
     font-weight: 400;
     letter-spacing: -0.03em;
-}
-
-.pdf-button {
-    padding: 15px 26px;
-    border: 1px solid var(--white);
-    border-radius: 12px;
-    background: transparent;
-    color: var(--white);
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 500;
-    transition: 0.25s ease;
-}
-
-.pdf-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
 }
 
 /* RED SCROLL TRIANGLE */
@@ -289,58 +272,6 @@ a {
     margin-bottom: 30px !important;
 }
 
-
-/* COLOR PLACEHOLDERS */
-
-.visual-placeholder {
-    min-height: 460px;
-}
-
-.visual-grey {
-    background: #d3d5d2;
-}
-
-.visual-orange {
-    background: #ff8000;
-}
-
-.visual-red {
-    background: #e83c35;
-}
-
-.visual-kiwi {
-    background: var(--kiwi);
-}
-
-.visual-olive {
-    background: #8d9874;
-}
-
-.visual-yellow {
-    background: #f2cf45;
-}
-
-.visual-report {
-    background: #45484b;
-}
-
-
-/* COLORED SECTIONS */
-
-.olive-section {
-    background: #bac3a4;
-}
-
-.warm-section {
-    background: #f5f2eb;
-}
-
-.report-section {
-    background: var(--anthracite);
-    color: var(--white);
-}
-
-
 /* STATISTICS */
 
 .statistics {
@@ -378,7 +309,6 @@ a {
     opacity: 0.7;
 }
 
-
 /* COMPENSATION MODELS */
 
 .compensation-section {
@@ -390,46 +320,6 @@ a {
     max-width: 1000px;
     margin-bottom: 55px;
 }
-
-.compensation-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(25px, 3vw, 55px);
-}
-
-.model-placeholder {
-    aspect-ratio: 1.25;
-    margin-bottom: 25px;
-}
-
-.compensation-item h3 {
-    font-family: var(--font-heading);
-    font-size: clamp(23px, 2vw, 36px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    margin-bottom: 15px;
-}
-
-.compensation-item p {
-    font-size: 16px;
-    line-height: 1.7;
-    margin-bottom: 12px;
-}
-
-.section-conclusion {
-    font-size: clamp(20px, 2vw, 30px);
-    font-weight: 600;
-    margin-top: 60px;
-}
-
-
-/* REPORT */
-
-.report-section .pdf-button {
-    align-self: flex-start;
-    margin-top: 20px;
-}
-
 
 /* STUDY */
 
@@ -452,7 +342,6 @@ a {
     padding-bottom: 5px;
 }
 
-
 /* RESPONSIVE EDITORIAL LAYOUT */
 
 @media (max-width: 768px) {
@@ -462,22 +351,12 @@ a {
         min-height: auto;
     }
 
-    .visual-placeholder {
-        min-height: 320px;
-        order: -1;
-    }
-
-    .editorial-copy {
+.editorial-copy {
         padding: 45px 6%;
     }
 
     .compensation-section {
         padding: 60px 6%;
-    }
-
-    .compensation-grid {
-        grid-template-columns: 1fr;
-        gap: 45px;
     }
 
     .study-section {
@@ -486,7 +365,7 @@ a {
 
 }
 
-/* MARKET — TYPOGRAPHIC REFINEMENT */
+/* MARKET — TYPOGRAPHY, IMAGE AND REVEAL */
 
 #markt .editorial-copy p strong {
     font-weight: 800;
@@ -535,15 +414,6 @@ a {
     margin-right: 4px;
 }
 
-#markt .editorial-statement {
-    margin-top: 28px;
-    margin-bottom: 0;
-    font-size: clamp(21px, 1.8vw, 30px);
-    line-height: 1.35;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-}
-
 @media (max-width: 768px) {
     #markt .statistics {
         gap: 20px;
@@ -588,12 +458,12 @@ a {
 .market-quote {
     position: absolute;
     left: 8%;
-    right: 6%;
-    bottom: 8%;
+    right: 5%;
+    bottom: 16%;
     z-index: 2;
 
     font-family: var(--font-heading);
-    font-size: clamp(26px, 3.1vw, 55px);
+    font-size: clamp(30px, 3.5vw, 63px);
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -0.045em;
@@ -603,6 +473,8 @@ a {
 .market-quote em {
     color: #fdc404;
     font-style: normal;
+    font-size: 1.25em;
+    font-weight: 800;
 }
 
 .quote-line {
@@ -610,30 +482,9 @@ a {
 }
 
 .quote-line:nth-child(2) {
+    font-size: 0.78em;
     font-weight: 400;
-}
-
-/* Animation on scroll */
-
-.reveal-ready .quote-line {
-    opacity: 0;
-    transform: translateY(25px);
-    transition:
-        opacity 0.8s ease,
-        transform 0.8s ease;
-}
-
-.reveal-ready.is-visible .quote-line {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.quote-line:nth-child(2) {
-    transition-delay: 0.25s;
-}
-
-.quote-line:nth-child(3) {
-    transition-delay: 0.5s;
+    margin: 8px 0;
 }
 
 /* Statistics heading */
@@ -655,51 +506,10 @@ a {
     }
 
     .market-quote {
-        font-size: clamp(24px, 6vw, 44px);
-    }
-
-}
-
-/* Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .reveal-ready .quote-line {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
-}
-
-/* MARKET — QUOTE TYPOGRAPHY */
-
-.market-quote {
-    bottom: 16%;
-    left: 8%;
-    right: 5%;
-    font-size: clamp(30px, 3.5vw, 63px);
-    font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.045em;
-}
-
-.quote-line:nth-child(2) {
-    font-size: 0.78em;
-    font-weight: 400;
-    margin: 8px 0;
-}
-
-@media (max-width: 768px) {
-    .market-quote {
         bottom: 10%;
         font-size: clamp(24px, 6vw, 44px);
     }
-}
 
-.market-quote em {
-    font-size: 1.25em;
-    font-weight: 800;
 }
 
 /* MARKET — TEXT REVEAL ANIMATION */
@@ -778,7 +588,6 @@ a {
     container-type: inline-size;
 }
 
-
 /* CARD IMAGES */
 
 #verguetung .compensation-image {
@@ -791,7 +600,6 @@ a {
     object-fit: cover;
     z-index: -2;
 }
-
 
 /* SUBTLE GRADIENT FOR TEXT LEGIBILITY */
 
@@ -811,7 +619,6 @@ a {
     pointer-events: none;
 }
 
-
 /* CARD HEADINGS */
 
 #verguetung .compensation-item h3 {
@@ -829,7 +636,6 @@ a {
     color: #ffffff;
     z-index: 2;
 }
-
 
 /* CARD DESCRIPTIONS */
 
@@ -859,7 +665,6 @@ a {
 #verguetung .compensation-copy strong {
     font-weight: 800;
 }
-
 
 /* ========================================
    CALENDAR — 2027
@@ -897,7 +702,6 @@ a {
     background: #d6ef45;
 }
 
-
 /* ========================================
    TYPOGRAPHIC WORD WAVE
 ======================================== */
@@ -909,19 +713,15 @@ a {
 
     font-family: var(--font-heading);
     font-size: clamp(24px, 2.7vw, 48px);
-    font-weight: 600;
+    font-weight: 400;
     line-height: 1.4;
+    margin-bottom: 20px;
     letter-spacing: -0.035em;
 }
 
 #verguetung .word-wave span {
     display: inline-block;
     transform-origin: center bottom;
-}
-
-#verguetung .word-wave.is-visible span {
-    animation: compensation-word-pulse 0.5s ease-in-out both;
-    animation-delay: calc(var(--i) * 0.14s);
 }
 
 @keyframes compensation-word-pulse {
@@ -935,7 +735,6 @@ a {
     }
 
 }
-
 
 /* RESPONSIVE */
 
@@ -963,31 +762,6 @@ a {
 
 }
 
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-
-    #verguetung .word-wave.is-visible span {
-        animation: none;
-    }
-
-}
-
-/* TYPOGRAPHIC STATEMENT — REFINEMENT */
-
-#verguetung .word-wave {
-    font-weight: 400;
-    color: #303236;
-    line-height: 1.4;
-    margin-bottom: 20px;
-}
-
-#verguetung .word-wave .wave-accent {
-    font-size: 1.2em;
-    font-weight: 800;
-}
-
 /* ========================================
    AGREEMENT — TYPOGRAPHIC STATEMENT
 ======================================== */
@@ -1007,7 +781,6 @@ a {
 
     margin-top: 65px;
 }
-
 
 /* HEADLINE */
 
@@ -1031,7 +804,6 @@ a {
     overflow-wrap: anywhere;
 }
 
-
 /* SUPPORTING TEXT */
 
 #verguetung .agreement-copy {
@@ -1045,7 +817,6 @@ a {
 
     color: #303236;
 }
-
 
 /* EQUAL SIGN */
 
@@ -1068,7 +839,6 @@ a {
 
     background: #ff7250;
 }
-
 
 /* EQUAL SIGN ANIMATION */
 
@@ -1110,7 +880,6 @@ a {
 
 }
 
-
 /* MOBILE */
 
 @media (max-width: 700px) {
@@ -1142,7 +911,6 @@ a {
 
 }
 
-
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1155,10 +923,6 @@ a {
 
 /* WORD WAVE — HOVER INTERACTION */
 
-#verguetung .word-wave.is-visible span {
-    animation: none;
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
 
     #verguetung .word-wave:hover span {
@@ -1170,320 +934,111 @@ a {
 
 /* 05 — ARBEITEN MIT KI */
 
+/* Both portraits share the same full-width editorial grid. */
+#markt,
 #ki {
-    display: block;
-    background: #ffffff;
-    color: #303234;
-    padding: 0;
-    margin: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-#ki .ai-visual {
-    display: block;
+#markt .market-visual,
+#ki .creator-visual {
+    aspect-ratio: 3 / 4;
     width: 100%;
     margin: 0;
-}
-
-#ki .ai-visual img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-#ki .ai-content {
-    padding: clamp(45px, 5vw, 100px) 5%;
-}
-
-#ki h2 {
-    font-size: clamp(36px, 4vw, 80px);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.05em;
-    margin: 0 0 25px;
-}
-
-#ki .section-intro {
-    font-size: clamp(22px, 2vw, 38px);
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: -0.025em;
-    margin: 0 0 35px;
-}
-
-#ki .ai-editorial-text {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(25px, 4vw, 80px);
-}
-
-#ki .ai-editorial-text p {
-    font-size: clamp(16px, 1.2vw, 24px);
-    line-height: 1.65;
-    margin: 0;
-}
-
-#ki .ai-editorial-text strong {
-    font-weight: 800;
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-
-    #ki .ai-content {
-        padding: 40px 6%;
-    }
-
-    #ki .ai-editorial-text {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    #ki .section-intro {
-        margin-bottom: 25px;
-    }
-
-}
-
-/* INTERACTIVE PRODUCTION WORKFLOW */
-
-#ki .workflow-section {
-    padding: 0 5% clamp(60px, 7vw, 130px);
-}
-
-#ki .workflow-heading {
-    margin-bottom: 35px;
-}
-
-#ki .workflow-heading h3 {
-    font-size: clamp(28px, 3vw, 52px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.2;
-    margin: 0 0 15px;
-}
-
-#ki .workflow-heading p {
-    font-size: clamp(18px, 1.5vw, 28px);
-    margin: 0;
-}
-
-#ki .workflow-panel {
-    background: #303234;
-    color: #ffffff;
-    border-radius: 24px;
-    padding: clamp(20px, 4vw, 65px);
-}
-
-/* SLIDER */
-
-#ki .workflow-controls {
-    max-width: 760px;
-    margin: 0 auto 55px;
-}
-
-#ki .workflow-labels {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 18px;
-}
-
-#ki .workflow-labels button {
-    border: 0;
-    background: transparent;
-    color: #ffffff;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-    padding: 8px 0;
-    transition: color 0.3s;
-}
-
-#ki .workflow-labels button.active {
-    color: #d3ef42;
-}
-
-#ki #workflow-slider {
-    display: block;
-    width: 100%;
-    height: 7px;
-    accent-color: #d3ef42;
-    cursor: pointer;
-}
-
-/* NETWORK */
-
-#ki .workflow-map {
+    min-width: 0;
+    min-height: 650px;
     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 45px;
-    max-width: 1100px;
-    margin: 0 auto;
-    isolation: isolate;
+    overflow: hidden;
 }
 
-#ki .workflow-connections {
+#ki .creator-visual img {
+    display: block;
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none;
-    z-index: 0;
-    overflow: visible;
+    object-fit: cover;
+    object-position: center;
 }
-
-#ki .workflow-row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(8px, 3vw, 45px);
-    width: 100%;
-    position: relative;
-    z-index: 1;
-}
-
-#ki .workflow-node {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 65px;
-    box-sizing: border-box;
-    padding: 16px;
-    border: 1px solid #747779;
-    border-radius: 10px;
-    background: #303234;
-    color: #ffffff;
-    font-family: inherit;
-    font-size: clamp(14px, 1.2vw, 22px);
-    font-weight: 600;
-    line-height: 1.3;
-    text-align: center;
-    overflow-wrap: anywhere;
-    transition:
-        background 0.3s,
-        color 0.3s,
-        border-color 0.3s;
-}
-
-#ki .workflow-node[hidden] {
-    display: none;
-}
-
-#ki .workflow-client {
-    width: min(100%, 300px);
-    background: #ffffff;
-    color: #303234;
-    border-color: #ffffff;
-}
-
-#ki .workflow-client small {
-    font-size: 0.7em;
-    font-weight: 400;
-    margin-top: 6px;
-}
-
-#ki .workflow-role {
-    cursor: pointer;
-}
-
-#ki .workflow-role:hover,
-#ki .workflow-role.selected {
-    background: #d3ef42;
-    border-color: #d3ef42;
-    color: #303234;
-}
-
-#ki .workflow-ai {
-    min-width: 180px;
-    background: #ff7657;
-    border-color: #ff7657;
-    color: #303234;
-    font-weight: 800;
-}
-
-#ki .workflow-task.expanded {
-    color: #d3ef42;
-    border-color: #d3ef42;
-}
-
-#ki .workflow-result {
-    min-width: 220px;
-    background: #d3ef42;
-    border-color: #d3ef42;
-    color: #303234;
-    font-weight: 800;
-}
-
-/* DESCRIPTION */
-
-#ki .workflow-description {
-    max-width: 850px;
-    margin: 40px auto 0;
-    text-align: center;
-    font-size: clamp(16px, 1.2vw, 22px);
-    line-height: 1.6;
-}
-
-#ki .workflow-detail {
-    max-width: 850px;
-    margin: 30px auto 0;
-    padding-top: 25px;
-    border-top: 1px solid #747779;
-    color: #d3ef42;
-    font-size: clamp(16px, 1.2vw, 22px);
-    line-height: 1.6;
-}
-
-#ki .workflow-panel button:focus-visible,
-#ki #workflow-slider:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 5px;
-}
-
-/* MOBILE */
 
 @media (max-width: 768px) {
-
-    #ki .workflow-section {
-        padding-left: 5%;
-        padding-right: 5%;
+    #markt,
+    #ki {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    #ki .workflow-panel {
-        padding: 25px 12px;
-        border-radius: 16px;
+    #markt .market-visual,
+    #ki .creator-visual {
+        min-height: 0;
     }
-
-    #ki .workflow-map {
-        gap: 35px;
-    }
-
-    #ki .workflow-row {
-        gap: 7px;
-    }
-
-    #ki .workflow-node {
-        padding: 12px 5px;
-        font-size: 12px;
-        min-height: 60px;
-    }
-
-    #ki .workflow-labels button {
-        font-size: 13px;
-    }
-
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* 06 — FREIHEIT GESTALTEN */
 
-    #ki .workflow-node,
-    #ki .workflow-labels button {
-        transition: none;
+.freedom-copy h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 4vw, 70px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+}
+
+.freedom-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 110px);
+    align-items: center;
+    padding: clamp(60px, 7vw, 125px) 5%;
+}
+
+.freedom-stat strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(96px, 14vw, 240px);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.085em;
+    color: #e83c35;
+}
+
+.freedom-stat strong span {
+    font-size: 0.55em;
+    letter-spacing: -0.04em;
+    margin-left: 0.06em;
+}
+
+.freedom-stat p,
+.freedom-copy p {
+    font-size: clamp(16px, 1.3vw, 22px);
+    line-height: 1.6;
+}
+
+.freedom-stat p {
+    margin-top: 16px;
+}
+
+.freedom-copy h2 {
+    margin-bottom: 24px;
+}
+
+#studie {
+    border-top: 1px solid #dedede;
+    max-width: none;
+    padding-top: clamp(36px, 5vw, 70px);
+    padding-bottom: clamp(36px, 5vw, 70px);
+}
+
+#studie p {
+    max-width: 75ch;
+}
+
+@media (max-width: 768px) {
+    .freedom-section {
+        grid-template-columns: 1fr;
+        padding: 60px 6%;
     }
 
+    .freedom-copy {
+        grid-row: 1;
+    }
 }
