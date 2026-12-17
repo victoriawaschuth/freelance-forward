@@ -1167,3 +1167,80 @@ a {
     }
 
 }
+
+/* 05 — ARBEITEN MIT KI */
+
+#ki {
+    display: block;
+    background: #ffffff;
+    color: #303234;
+    padding: 0;
+    margin: 0;
+}
+
+#ki .ai-visual {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+#ki .ai-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#ki .ai-content {
+    padding: clamp(45px, 5vw, 100px) 5%;
+}
+
+#ki h2 {
+    font-size: clamp(36px, 4vw, 80px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    margin: 0 0 25px;
+}
+
+#ki .section-intro {
+    font-size: clamp(22px, 2vw, 38px);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+    margin: 0 0 35px;
+}
+
+#ki .ai-editorial-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(25px, 4vw, 80px);
+}
+
+#ki .ai-editorial-text p {
+    font-size: clamp(16px, 1.2vw, 24px);
+    line-height: 1.65;
+    margin: 0;
+}
+
+#ki .ai-editorial-text strong {
+    font-weight: 800;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    #ki .ai-content {
+        padding: 40px 6%;
+    }
+
+    #ki .ai-editorial-text {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    #ki .section-intro {
+        margin-bottom: 25px;
+    }
+
+}
