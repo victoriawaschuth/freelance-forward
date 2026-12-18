@@ -1002,7 +1002,8 @@ a {
     overflow: hidden;
 }
 
-#ki .creator-visual img {
+#ki .creator-visual img,
+#ki .creator-visual video {
     display: block;
     position: absolute;
     inset: 0;
