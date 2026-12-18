@@ -1312,3 +1312,11 @@ a {
         align-items: center;
     }
 }
+#studie .publication-note {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #707275;
+    margin-top: 12px;
+    margin-bottom: 0;
+    max-width: 55ch;
+}
