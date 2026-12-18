@@ -66,55 +66,92 @@ if (competenceExpansion && 'IntersectionObserver' in window) {
     competenceObserver.observe(competenceExpansion);
 }
 
-/* FREEDOM — DATA VISUALIZATION */
+/* FREEDOM — ANIMATED STATISTICS */
 
-#freiheit .freedom-visual {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(24px, 3vw, 55px);
-    align-items: center;
-}
+(() => {
 
-#freiheit .freedom-number {
-    font-size: clamp(72px, 10vw, 180px);
-    line-height: 1;
-    white-space: nowrap;
-    color: #e83c35;
-}
+    const matrix = document.querySelector('.freedom-matrix');
+    const counter = document.querySelector('#freedom-counter');
 
-#freiheit #freedom-counter {
-    font-size: inherit;
-    letter-spacing: inherit;
-    margin: 0;
-}
+    if (!matrix || !counter) return;
 
-#freiheit .freedom-percent {
-    font-size: 0.55em;
-}
+    const target = 71;
+    const duration = 1600;
+    const dots = [];
 
-#freiheit .freedom-matrix {
-    display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: clamp(3px, 0.4vw, 7px);
-    width: 100%;
-    max-width: 260px;
-}
+    for (let i = 0; i < 100; i++) {
+        const dot = document.createElement('span');
 
-#freiheit .freedom-dot {
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    background: #e0e0e0;
-}
-
-#freiheit .freedom-dot.active {
-    background: #e83c35;
-}
-
-@media (max-width: 768px) {
-    #freiheit .freedom-visual {
-        gap: 20px;
+        dot.className = 'freedom-dot';
+        matrix.appendChild(dot);
+        dots.push(dot);
     }
 
+    function render(value) {
+        counter.textContent = value;
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index < value);
+        });
+    }
+
+    function animate() {
+
+        let start = null;
+
+        function frame(time) {
+
+            if (start === null) start = time;
+
+            const progress = Math.min(
+                (time - start) / duration, 1
+            );
+
+            const value = Math.floor(progress * target);
+
+            render(value);
+
+            if (progress < 1) {
+                requestAnimationFrame(frame);
+            } else {
+                render(target);
+            }
+        }
+
+        requestAnimationFrame(frame);
+    }
+
+    if (
+        !('IntersectionObserver' in window) ||
+        window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
+    ) {
+        render(target);
+        return;
+    }
+
+    render(0);
+
+    const observer = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    animate();
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        { threshold: 0.4 }
+    );
+
+    observer.observe(matrix);
+
+})();
     #freiheit .freedom-number {
         font-size: clamp(72px, 22vw, 150px);
     }
