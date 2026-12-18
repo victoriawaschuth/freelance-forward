@@ -65,3 +65,57 @@ if (competenceExpansion && 'IntersectionObserver' in window) {
 
     competenceObserver.observe(competenceExpansion);
 }
+
+/* FREEDOM — DATA VISUALIZATION */
+
+#freiheit .freedom-visual {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 55px);
+    align-items: center;
+}
+
+#freiheit .freedom-number {
+    font-size: clamp(72px, 10vw, 180px);
+    line-height: 1;
+    white-space: nowrap;
+    color: #e83c35;
+}
+
+#freiheit #freedom-counter {
+    font-size: inherit;
+    letter-spacing: inherit;
+    margin: 0;
+}
+
+#freiheit .freedom-percent {
+    font-size: 0.55em;
+}
+
+#freiheit .freedom-matrix {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: clamp(3px, 0.4vw, 7px);
+    width: 100%;
+    max-width: 260px;
+}
+
+#freiheit .freedom-dot {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: #e0e0e0;
+}
+
+#freiheit .freedom-dot.active {
+    background: #e83c35;
+}
+
+@media (max-width: 768px) {
+    #freiheit .freedom-visual {
+        gap: 20px;
+    }
+
+    #freiheit .freedom-number {
+        font-size: clamp(72px, 22vw, 150px);
+    }
+}
