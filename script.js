@@ -42,3 +42,32 @@ if (compensationWave && 'IntersectionObserver' in window) {
 
     compensationObserver.observe(compensationWave);
 }
+/* KI — COMPETENCE EXPANSION */
+
+const competenceExpansion = document.querySelector(
+    '#ki .competence-expansion'
+);
+
+if (competenceExpansion && 'IntersectionObserver' in window) {
+
+    competenceExpansion.classList.add('reveal-ready');
+
+    const competenceObserver = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+
+                if (entry.intersectionRatio >= 0.65) {
+                    entry.target.classList.add('is-visible');
+                }
+
+                if (!entry.isIntersecting) {
+                    entry.target.classList.remove('is-visible');
+                }
+
+            });
+        },
+        { threshold: [0, 0.65] }
+    );
+
+    competenceObserver.observe(competenceExpansion);
+}
