@@ -153,3 +153,28 @@ if (competenceExpansion && 'IntersectionObserver' in window) {
 
 })();
 
+/* KI — VIDEO PLAYBACK */
+
+(() => {
+    const video = document.getElementById('creator-video');
+
+    if (!video) return;
+
+    video.muted = true;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                video.play().catch(() => {});
+            } else {
+                video.pause();
+            }
+        });
+    }, { threshold: 0.15 });
+
+    observer.observe(video);
+})();
