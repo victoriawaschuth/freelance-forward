@@ -1,5 +1,3 @@
-# freelance-forward
-Die Arbeitswelt im Wandel – ein interaktives Editorial-Design-Projekt
 # Freelance Forward
 
 ## Die Arbeitswelt im Wandel.
