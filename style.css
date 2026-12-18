@@ -1078,26 +1078,35 @@ a {
     font-weight: 800;
 }
 
-/* Scroll animation */
+/* KI — COMPETENCE ANIMATION */
 
-@keyframes competence-reveal {
-    from {
+@media (prefers-reduced-motion: no-preference) {
+
+    #ki .competence-expansion.reveal-ready
+    .competence-line:not(:first-child) {
         opacity: 0;
-        transform: translateX(-24px);
+        transform: translateX(-30px);
+
+        transition:
+            opacity 0.6s ease,
+            transform 0.6s ease;
     }
 
-    to {
+    #ki .competence-expansion.is-visible
+    .competence-line {
         opacity: 1;
         transform: translateX(0);
     }
-}
 
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        #ki .competence-line {
-            animation: competence-reveal linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 100%;
-        }
+    #ki .competence-line:nth-child(2) {
+        transition-delay: 0.15s;
+    }
+
+    #ki .competence-line:nth-child(3) {
+        transition-delay: 0.4s;
+    }
+
+    #ki .competence-line:nth-child(4) {
+        transition-delay: 0.65s;
     }
 }
