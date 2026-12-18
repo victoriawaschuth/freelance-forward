@@ -152,7 +152,4 @@ if (competenceExpansion && 'IntersectionObserver' in window) {
     observer.observe(matrix);
 
 })();
-    #freiheit .freedom-number {
-        font-size: clamp(72px, 22vw, 150px);
-    }
-}
+
