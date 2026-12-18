@@ -1114,18 +1114,44 @@ a {
 
 /* FREEDOM — DATA VISUALIZATION */
 
+#freiheit.freedom-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
+    align-items: stretch;
+}
+
+/* LEFT — DARK INFOGRAPHIC */
+
+#freiheit .freedom-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: var(--anthracite);
+    color: #ffffff;
+
+    padding: clamp(40px, 5vw, 100px);
+}
+
 #freiheit .freedom-visual {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(24px, 3vw, 55px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
     align-items: center;
+    gap: clamp(20px, 2.5vw, 45px);
 }
 
 #freiheit .freedom-number {
-    font-size: clamp(72px, 10vw, 180px);
+    display: block;
+
+    font-size: clamp(62px, 8vw, 150px);
+    font-weight: 800;
     line-height: 1;
     white-space: nowrap;
-    color: #e83c35;
+
+    color: #d6ef45;
 }
 
 #freiheit #freedom-counter {
@@ -1138,10 +1164,20 @@ a {
     font-size: 0.55em;
 }
 
+#freiheit .freedom-caption {
+    margin-top: 20px;
+    font-size: clamp(14px, 1.1vw, 19px);
+    line-height: 1.5;
+    color: #ffffff;
+}
+
+/* DOT MATRIX */
+
 #freiheit .freedom-matrix {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: clamp(3px, 0.4vw, 7px);
+    gap: clamp(3px, 0.35vw, 6px);
+
     width: 100%;
     max-width: 260px;
 }
@@ -1149,18 +1185,62 @@ a {
 #freiheit .freedom-dot {
     aspect-ratio: 1 / 1;
     border-radius: 50%;
-    background: #e0e0e0;
+    border: 1px solid #77797c;
+    background: transparent;
 }
 
 #freiheit .freedom-dot.active {
-    background: #e83c35;
+    background: #d6ef45;
+    border-color: #d6ef45;
 }
 
+#freiheit .freedom-stat .source-note {
+    margin-top: 40px;
+    color: #b6b8bb;
+}
+
+/* RIGHT — EDITORIAL TEXT */
+
+#freiheit .freedom-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: clamp(40px, 6vw, 110px);
+    background: #ffffff;
+    color: var(--anthracite);
+}
+
+#freiheit .freedom-copy p {
+    margin-bottom: 18px;
+}
+
+#freiheit .freedom-copy strong {
+    font-weight: 800;
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 768px) {
+
+    #freiheit.freedom-section {
+        grid-template-columns: 1fr;
+    }
+
+    #freiheit .freedom-stat,
+    #freiheit .freedom-copy {
+        padding: 45px 6%;
+    }
+
     #freiheit .freedom-visual {
         gap: 20px;
     }
 
+    #freiheit .freedom-number {
+        font-size: clamp(62px, 18vw, 112px);
+    }
+
+}
     #freiheit .freedom-number {
         font-size: clamp(72px, 22vw, 150px);
     }
