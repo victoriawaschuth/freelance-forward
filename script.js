@@ -50,23 +50,17 @@ const competenceExpansion = document.querySelector(
 
 if (competenceExpansion && 'IntersectionObserver' in window) {
 
-    competenceExpansion.classList.add('reveal-ready');
-
     const competenceObserver = new IntersectionObserver(
         entries => {
             entries.forEach(entry => {
-
-                if (entry.intersectionRatio >= 0.65) {
+                if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible');
-                }
-
-                if (!entry.isIntersecting) {
+                } else {
                     entry.target.classList.remove('is-visible');
                 }
-
             });
         },
-        { threshold: [0, 0.65] }
+        { threshold: 0.2 }
     );
 
     competenceObserver.observe(competenceExpansion);
