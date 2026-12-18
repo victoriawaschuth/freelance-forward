@@ -1111,3 +1111,90 @@ a {
         transition-delay: 0.65s;
     }
 }
+
+/* FREEDOM — ANIMATED STATISTICS */
+
+(() => {
+
+    const matrix = document.querySelector('.freedom-matrix');
+    const counter = document.querySelector('#freedom-counter');
+
+    if (!matrix || !counter) return;
+
+    const target = 71;
+    const duration = 1600;
+    const dots = [];
+
+    for (let i = 0; i < 100; i++) {
+        const dot = document.createElement('span');
+
+        dot.className = 'freedom-dot';
+        matrix.appendChild(dot);
+        dots.push(dot);
+    }
+
+    function render(value) {
+        counter.textContent = value;
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index < value);
+        });
+    }
+
+    function animate() {
+
+        let start = null;
+
+        function frame(time) {
+
+            if (start === null) start = time;
+
+            const progress = Math.min(
+                (time - start) / duration, 1
+            );
+
+            const value = Math.floor(progress * target);
+
+            render(value);
+
+            if (progress < 1) {
+                requestAnimationFrame(frame);
+            } else {
+                render(target);
+            }
+        }
+
+        requestAnimationFrame(frame);
+    }
+
+    if (
+        !('IntersectionObserver' in window) ||
+        window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches
+    ) {
+        render(target);
+        return;
+    }
+
+    render(0);
+
+    const observer = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    animate();
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        { threshold: 0.4 }
+    );
+
+    observer.observe(matrix);
+
+})();
