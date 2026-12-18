@@ -1286,7 +1286,231 @@ a {
     }
 }
 
-/* 07 — FINAL PROJECT FOOTER */
+/* 07 — AUFTRÄGE FINDEN */
+
+#akquise {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    border-top: 1px solid #dedede;
+}
+
+#akquise .acq-copy {
+    padding: clamp(40px, 6vw, 110px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    background: var(--white);
+    color: var(--anthracite);
+}
+
+#akquise .acq-copy p:last-child {
+    margin-bottom: 0;
+}
+
+#akquise .acq-visual {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    background: var(--anthracite);
+    color: var(--white);
+    padding: clamp(32px, 5vw, 90px);
+}
+
+#akquise .acq-controls {
+    position: relative;
+    min-width: 0;
+    border: 0;
+}
+
+#akquise .acq-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+#akquise .acq-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid #77797c;
+    border-radius: 6px;
+    overflow: visible;
+    margin-bottom: clamp(26px, 3vw, 45px);
+}
+
+#akquise .acq-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 9px;
+    min-height: 48px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: clamp(14px, 1.1vw, 19px);
+    text-align: center;
+    transition: color .22s ease, background .22s ease;
+    border-radius: 4px;
+}
+
+#akquise #acq-freelancer:checked ~ .acq-tabs label[for="acq-freelancer"] {
+    background: var(--kiwi);
+    color: var(--anthracite);
+}
+
+#akquise #acq-company:checked ~ .acq-tabs label[for="acq-company"] {
+    background: #ff9a45;
+    color: var(--anthracite);
+}
+
+#akquise #acq-freelancer:focus-visible ~ .acq-tabs label[for="acq-freelancer"],
+#akquise #acq-company:focus-visible ~ .acq-tabs label[for="acq-company"] {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+#akquise .acq-tab:hover {
+    box-shadow: inset 0 0 0 1px #a5a7aa;
+}
+
+#akquise .acq-panel {
+    display: none;
+    --acq-color: var(--kiwi);
+}
+
+#akquise .acq-company-panel {
+    --acq-color: #ff9a45;
+}
+
+#akquise #acq-freelancer:checked ~ .acq-charts .acq-freelancer-panel,
+#akquise #acq-company:checked ~ .acq-charts .acq-company-panel {
+    display: block;
+}
+
+#akquise .acq-question {
+    font-size: clamp(16px, 1.25vw, 23px);
+    font-weight: 600;
+    line-height: 1.45;
+    min-height: 3em;
+    margin-bottom: clamp(22px, 2.7vw, 38px);
+}
+
+#akquise .acq-bars {
+    list-style: none;
+    display: grid;
+    gap: clamp(18px, 2vw, 30px);
+}
+
+#akquise .acq-row {
+    min-width: 0;
+}
+
+#akquise .acq-row-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+#akquise .acq-label {
+    font-size: clamp(15px, 1.15vw, 20px);
+    font-weight: 600;
+}
+
+#akquise .acq-value {
+    flex-shrink: 0;
+    font-size: clamp(28px, 3.2vw, 58px);
+    font-weight: 800;
+    letter-spacing: -.055em;
+    line-height: 1;
+    color: var(--acq-color);
+}
+
+#akquise .acq-track {
+    height: clamp(14px, 1.4vw, 23px);
+    background: #505257;
+    overflow: hidden;
+}
+
+#akquise .acq-fill {
+    display: block;
+    height: 100%;
+    width: var(--value);
+    background: var(--acq-color);
+    transform-origin: left center;
+    animation: acq-grow .65s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes acq-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+#akquise .acq-scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 9px;
+    color: #b6b8bb;
+    font-size: 12px;
+}
+
+#akquise .acq-source {
+    color: #d0d1d2;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: clamp(25px, 3vw, 40px);
+}
+
+@media (max-width: 768px) {
+    #akquise {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #akquise .acq-copy,
+    #akquise .acq-visual {
+        padding: 45px 6%;
+    }
+
+    #akquise .acq-question {
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #akquise .acq-fill {
+        animation: none;
+    }
+
+    #akquise .acq-tab {
+        transition: none;
+    }
+}
+
+/* HEADER — FIVE TOPIC ANCHORS */
+
+@media (max-width: 900px) {
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .header nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        width: 100%;
+    }
+}
+
+/* 08 — FINAL PROJECT FOOTER */
 
 #studie.study-section {
     display: block;
