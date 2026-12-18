@@ -973,75 +973,6 @@ a {
     }
 }
 
-/* 06 — FREIHEIT GESTALTEN */
-
-.freedom-copy h2 {
-    font-family: var(--font-heading);
-    font-size: clamp(36px, 4vw, 70px);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.055em;
-}
-
-.freedom-section {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(32px, 6vw, 110px);
-    align-items: center;
-    padding: clamp(60px, 7vw, 125px) 5%;
-}
-
-.freedom-stat strong {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: clamp(96px, 14vw, 240px);
-    font-weight: 800;
-    line-height: 0.9;
-    letter-spacing: -0.085em;
-    color: #e83c35;
-}
-
-.freedom-stat strong span {
-    font-size: 0.55em;
-    letter-spacing: -0.04em;
-    margin-left: 0.06em;
-}
-
-.freedom-stat p,
-.freedom-copy p {
-    font-size: clamp(16px, 1.3vw, 22px);
-    line-height: 1.6;
-}
-
-.freedom-stat p {
-    margin-top: 16px;
-}
-
-.freedom-copy h2 {
-    margin-bottom: 24px;
-}
-
-#studie {
-    border-top: 1px solid #dedede;
-    max-width: none;
-    padding-top: clamp(36px, 5vw, 70px);
-    padding-bottom: clamp(36px, 5vw, 70px);
-}
-
-#studie p {
-    max-width: 75ch;
-}
-
-@media (max-width: 768px) {
-    .freedom-section {
-        grid-template-columns: 1fr;
-        padding: 60px 6%;
-    }
-
-    .freedom-copy {
-        grid-row: 1;
-    }
-}
 /* KI — COMPETENCE EXPANSION */
 
 #ki .competence-expansion {
@@ -1107,18 +1038,15 @@ a {
     animation: competence-appear 0.7s ease-out 0.9s both;
 }
 
-    #ki .competence-line:nth-child(4) {
-        transition-delay: 0.65s;
-    }
-}
+/* 06 — FREIHEIT GESTALTEN */
 
-/* FREEDOM — DATA VISUALIZATION */
-
-#freiheit.freedom-section {
+#freiheit {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
+    width: 100%;
+    margin: 0;
     padding: 0;
+    gap: 0;
     align-items: stretch;
 }
 
@@ -1128,30 +1056,35 @@ a {
     display: flex;
     flex-direction: column;
     justify-content: center;
-
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
     background: var(--anthracite);
-    color: #ffffff;
-
+    color: var(--white);
     padding: clamp(40px, 5vw, 100px);
 }
 
 #freiheit .freedom-visual {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-
     align-items: center;
     gap: clamp(20px, 2.5vw, 45px);
 }
 
+#freiheit .freedom-result {
+    min-width: 0;
+}
+
 #freiheit .freedom-number {
     display: block;
-
+    font-family: var(--font-heading);
     font-size: clamp(62px, 8vw, 150px);
     font-weight: 800;
     line-height: 1;
+    letter-spacing: -0.085em;
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
-
-    color: #d6ef45;
+    color: var(--kiwi);
 }
 
 #freiheit #freedom-counter {
@@ -1162,13 +1095,15 @@ a {
 
 #freiheit .freedom-percent {
     font-size: 0.55em;
+    letter-spacing: -0.04em;
+    margin-left: 0.06em;
 }
 
 #freiheit .freedom-caption {
     margin-top: 20px;
     font-size: clamp(14px, 1.1vw, 19px);
     line-height: 1.5;
-    color: #ffffff;
+    color: var(--white);
 }
 
 /* DOT MATRIX */
@@ -1177,7 +1112,6 @@ a {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
     gap: clamp(3px, 0.35vw, 6px);
-
     width: 100%;
     max-width: 260px;
 }
@@ -1190,13 +1124,14 @@ a {
 }
 
 #freiheit .freedom-dot.active {
-    background: #d6ef45;
-    border-color: #d6ef45;
+    background: var(--kiwi);
+    border-color: var(--kiwi);
 }
 
 #freiheit .freedom-stat .source-note {
     margin-top: 40px;
     color: #b6b8bb;
+    opacity: 1;
 }
 
 /* RIGHT — EDITORIAL TEXT */
@@ -1205,31 +1140,47 @@ a {
     display: flex;
     flex-direction: column;
     justify-content: center;
-
+    min-width: 0;
     padding: clamp(40px, 6vw, 110px);
-    background: #ffffff;
+    background: var(--white);
     color: var(--anthracite);
 }
 
+#freiheit .freedom-copy h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 4vw, 70px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    margin-bottom: 24px;
+}
+
 #freiheit .freedom-copy p {
+    font-size: clamp(16px, 1.3vw, 22px);
+    line-height: 1.6;
     margin-bottom: 18px;
+}
+
+#freiheit .freedom-copy p:last-child {
+    margin-bottom: 0;
 }
 
 #freiheit .freedom-copy strong {
     font-weight: 800;
 }
 
-/* RESPONSIVE */
-
 @media (max-width: 768px) {
-
-    #freiheit.freedom-section {
-        grid-template-columns: 1fr;
+    #freiheit {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     #freiheit .freedom-stat,
     #freiheit .freedom-copy {
         padding: 45px 6%;
+    }
+
+    #freiheit .freedom-copy {
+        grid-row: 1;
     }
 
     #freiheit .freedom-visual {
@@ -1239,9 +1190,17 @@ a {
     #freiheit .freedom-number {
         font-size: clamp(62px, 18vw, 112px);
     }
-
 }
-    #freiheit .freedom-number {
-        font-size: clamp(72px, 22vw, 150px);
-    }
+
+/* 07 — QUELLEN UND PROJEKT */
+
+#studie {
+    border-top: 1px solid #dedede;
+    max-width: none;
+    padding-top: clamp(36px, 5vw, 70px);
+    padding-bottom: clamp(36px, 5vw, 70px);
+}
+
+#studie p {
+    max-width: 75ch;
 }
