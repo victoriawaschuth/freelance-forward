@@ -76,6 +76,12 @@ a {
     transform-origin: 50% 70%;
 }
 
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 2.5vw, 48px);
+}
+
 .header nav a {
     font-size: 15px;
     font-weight: 600;
@@ -260,6 +266,12 @@ a {
         font-size: 19px;
     }
 
+    .header nav {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 5px;
+    }
+
     .header nav a {
         font-size: 12px;
     }
@@ -312,8 +324,7 @@ a {
 }
 
 .editorial-copy h2,
-.section-heading h2,
-.study-section h2 {
+.section-heading h2 {
     font-family: var(--font-heading);
     font-size: clamp(36px, 4vw, 70px);
     font-weight: 800;
@@ -323,8 +334,7 @@ a {
 }
 
 .editorial-copy p,
-.section-heading p,
-.study-section p {
+.section-heading p {
     font-size: clamp(16px, 1.15vw, 21px);
     line-height: 1.7;
     margin-bottom: 18px;
@@ -386,27 +396,6 @@ a {
     margin-bottom: 55px;
 }
 
-/* STUDY */
-
-.study-section {
-    padding: 100px 5%;
-    max-width: 1100px;
-    margin: 0 auto;
-}
-
-.study-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
-    margin-top: 35px;
-}
-
-.study-links a {
-    font-weight: 600;
-    border-bottom: 2px solid var(--red);
-    padding-bottom: 5px;
-}
-
 /* RESPONSIVE EDITORIAL LAYOUT */
 
 @media (max-width: 768px) {
@@ -424,9 +413,6 @@ a {
         padding: 60px 6%;
     }
 
-    .study-section {
-        padding: 60px 6%;
-    }
 
 }
 
@@ -1257,19 +1243,6 @@ a {
     }
 }
 
-/* 07 — QUELLEN UND PROJEKT */
-
-#studie {
-    border-top: 1px solid #dedede;
-    max-width: none;
-    padding-top: clamp(36px, 5vw, 70px);
-    padding-bottom: clamp(36px, 5vw, 70px);
-}
-
-#studie p {
-    max-width: 75ch;
-}
-
 /* HERO — FINAL TYPOGRAPHY */
 
 .hero-title {
@@ -1312,11 +1285,140 @@ a {
         align-items: center;
     }
 }
-#studie .publication-note {
-    font-size: 13px;
-    line-height: 1.65;
-    color: #707275;
-    margin-top: 12px;
+
+/* 07 — FINAL PROJECT FOOTER */
+
+#studie.study-section {
+    display: block;
+    width: 100%;
+    max-width: none;
+    padding: clamp(45px, 5vw, 100px) 5% 30px;
+    background: var(--white);
+    color: var(--anthracite);
+    border-top: 1px solid #dedede;
+}
+
+#studie .project-description {
+    max-width: 1000px;
+}
+
+#studie h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 4vw, 70px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    margin-bottom: 24px;
+}
+
+#studie .project-description p {
+    font-size: clamp(16px, 1.15vw, 21px);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+#studie .project-description p:last-child {
     margin-bottom: 0;
-    max-width: 55ch;
+}
+
+/* DESIGNER & PORTFOLIO */
+
+#studie .designer-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-top: 45px;
+}
+
+#studie .designer-info h3 {
+    font-size: clamp(20px, 1.5vw, 28px);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+#studie .designer-name {
+    font-size: clamp(25px, 2.2vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+#studie .designer-profession {
+    font-size: clamp(15px, 1.1vw, 20px);
+    margin-bottom: 5px;
+}
+
+#studie .designer-website {
+    font-size: 15px;
+    color: #707275;
+}
+
+/* PORTFOLIO BUTTON */
+
+#studie .designer-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 32px;
+    background: var(--kiwi);
+    color: var(--anthracite);
+    font-size: clamp(15px, 1.1vw, 20px);
+    font-weight: 700;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+#studie .designer-button:hover {
+    background: var(--anthracite);
+    color: var(--white);
+}
+
+#studie .designer-button:focus-visible {
+    outline: 2px solid var(--anthracite);
+    outline-offset: 4px;
+}
+
+/* SOURCES — SECONDARY INFORMATION */
+
+#studie .project-references {
+    border-top: 1px solid #dedede;
+    margin-top: 50px;
+    padding-top: 22px;
+}
+
+#studie .project-references p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #707275;
+    margin-bottom: 4px;
+}
+
+#studie .project-references a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    #studie.study-section {
+        padding: 45px 6% 25px;
+    }
+
+    #studie .designer-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        margin-top: 35px;
+    }
+
+    #studie .designer-button {
+        padding: 16px 24px;
+    }
+
+    #studie .project-references {
+        margin-top: 35px;
+    }
 }
