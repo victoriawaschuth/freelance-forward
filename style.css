@@ -1080,31 +1080,32 @@ a {
 
 /* KI — COMPETENCE ANIMATION */
 
-@media (prefers-reduced-motion: no-preference) {
-
-    #ki .competence-expansion.reveal-ready
-    .competence-line:not(:first-child) {
+@keyframes competence-appear {
+    from {
         opacity: 0;
-        transform: translateX(-30px);
-
-        transition:
-            opacity 0.6s ease,
-            transform 0.6s ease;
+        transform: translateX(-50px);
     }
 
-    #ki .competence-expansion.is-visible
-    .competence-line {
+    to {
         opacity: 1;
         transform: translateX(0);
     }
+}
 
-    #ki .competence-line:nth-child(2) {
-        transition-delay: 0.15s;
-    }
+#ki .competence-expansion.is-visible
+.competence-line:nth-child(2) {
+    animation: competence-appear 0.7s ease-out 0.1s both;
+}
 
-    #ki .competence-line:nth-child(3) {
-        transition-delay: 0.4s;
-    }
+#ki .competence-expansion.is-visible
+.competence-line:nth-child(3) {
+    animation: competence-appear 0.7s ease-out 0.5s both;
+}
+
+#ki .competence-expansion.is-visible
+.competence-line:nth-child(4) {
+    animation: competence-appear 0.7s ease-out 0.9s both;
+}
 
     #ki .competence-line:nth-child(4) {
         transition-delay: 0.65s;
